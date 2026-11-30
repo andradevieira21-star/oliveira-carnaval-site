@@ -574,6 +574,35 @@ a:hover { opacity: 0.6; }
   font-size: 0.95rem;
 }
 
+/* Destaque: página dedicada (reparadora pós-bariátrica) */
+.area-destaque {
+  margin-top: 3rem;
+  padding: 3rem;
+  background: var(--color-cream-light);
+  border-left: 2px solid var(--color-terracotta);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2.5rem;
+  align-items: center;
+}
+.area-destaque h3 {
+  font-family: var(--font-serif);
+  font-size: 1.9rem;
+  font-weight: 400;
+  color: var(--color-graphite-dark);
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+.area-destaque p {
+  color: var(--color-graphite);
+  line-height: 1.7;
+  font-size: 0.95rem;
+  max-width: 640px;
+}
+.area-destaque .section-eyebrow { margin-bottom: 1rem; }
+.area-destaque .btn-secondary { justify-self: start; white-space: nowrap; }
+
 /* ================ AUTORIDADE ================ */
 .autoridade {
   padding: 10rem 2.5rem;
@@ -1015,6 +1044,7 @@ a:hover { opacity: 0.6; }
   }
   .areas-grid { grid-template-columns: 1fr; }
   .area-card { padding: 2.5rem 2rem; }
+  .area-destaque { grid-template-columns: 1fr; gap: 1.75rem; padding: 2.5rem 2rem; }
   .processo-steps {
     grid-template-columns: 1fr;
     gap: 2.5rem;
@@ -1040,6 +1070,7 @@ a:hover { opacity: 0.6; }
     padding: 5rem 1.25rem;
   }
   .area-card { padding: 2rem 1.5rem; }
+  .area-destaque { padding: 2rem 1.5rem; }
   .footer { padding: 4rem 1.25rem 2rem; }
   .footer-bottom { flex-direction: column; text-align: center; }
   .whatsapp-float { bottom: 1.25rem; right: 1.25rem; width: 50px; height: 50px; }
@@ -1203,6 +1234,17 @@ a:hover { opacity: 0.6; }
           cuidado em saúde.
         </p>
       </div>
+    </div>
+    <div class="area-destaque reveal">
+      <div>
+        <div class="section-eyebrow">Em destaque</div>
+        <h3>Cirurgia reparadora pós-bariátrica negada pelo plano</h3>
+        <p>
+          O STJ já decidiu que a cirurgia reparadora indicada pelo médico após
+          a bariátrica é de cobertura obrigatória pelo plano de saúde.
+        </p>
+      </div>
+      <a href="/reparadora-pos-bariatrica" class="btn-secondary">Saiba mais</a>
     </div>
   </div>
 </section>

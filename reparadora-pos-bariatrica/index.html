@@ -322,7 +322,8 @@ footer p + p { margin-top: .5rem; }
   var src = (q.get('utm_source') || '').toLowerCase();
   var origem = 'site';
   if (q.get('gclid') || q.get('gbraid') || q.get('wbraid') || src === 'google') origem = 'Google';
-  else if (q.get('fbclid') || /facebook|instagram|meta|^fb$|^ig$/.test(src)) origem = 'Meta';
+  else if (/instagram|^ig$/.test(src)) origem = 'Instagram';
+  else if (q.get('fbclid') || /facebook|meta|^fb$/.test(src)) origem = 'Meta';
   else if (/tiktok/.test(src)) origem = 'TikTok';
   else if (/youtube/.test(src)) origem = 'YouTube';
   try {

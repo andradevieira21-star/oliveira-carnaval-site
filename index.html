@@ -829,6 +829,9 @@ a:hover { opacity: 0.6; }
   color: var(--color-graphite-dark);
 }
 .contato-item .value a:hover { color: var(--color-terracotta); }
+/* Evita que o e-mail longo alargue a coluna e cause scroll lateral no celular */
+.contato-inner > *, .contato-item > div:last-child { min-width: 0; }
+.contato-item .value, .footer-col a { overflow-wrap: anywhere; }
 
 .contato-form {
   background: var(--color-cream-light);
@@ -1071,6 +1074,7 @@ a:hover { opacity: 0.6; }
   }
   .area-card { padding: 2rem 1.5rem; }
   .area-destaque { padding: 2rem 1.5rem; }
+  .contato-item .value { font-size: 1.05rem; }
   .footer { padding: 4rem 1.25rem 2rem; }
   .footer-bottom { flex-direction: column; text-align: center; }
   .whatsapp-float { bottom: 1.25rem; right: 1.25rem; width: 50px; height: 50px; }
@@ -1345,7 +1349,7 @@ a:hover { opacity: 0.6; }
           </div>
           <div>
             <div class="label">E-mail</div>
-            <div class="value"><a href="mailto:kezia@oliveiracarnavaladvocacia.com.br">kezia@oliveiracarnavaladvocacia.com.br</a></div>
+            <div class="value"><a href="mailto:kezia@oliveiracarnavaladvocacia.com.br">kezia@<wbr>oliveiracarnavaladvocacia.com.br</a></div>
           </div>
         </div>
         <div class="contato-item">

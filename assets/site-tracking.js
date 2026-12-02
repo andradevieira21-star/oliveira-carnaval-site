@@ -11,6 +11,8 @@
  */
 (function () {
   var GA4_ID = 'G-YT5KMSVLJC';
+  var ADS_ID = 'AW-18585072306';
+  var ADS_CONVERSION_WA = 'AW-18585072306/rcV0CN-y4MMdELLlhp5F';
   var META_PIXEL_ID = '3345577602299846';
   var CONSENT_KEY = 'lgpd_consent';
 
@@ -45,6 +47,7 @@
   document.head.appendChild(ga);
   gtag('js', new Date());
   gtag('config', GA4_ID, { anonymize_ip: true });
+  gtag('config', ADS_ID);
 
   /* ---------- Meta Pixel ---------- */
   !function (f, b, e, v, n, t, s) {
@@ -105,10 +108,16 @@
       link_location: label,
       page_path: window.location.pathname
     });
+    gtag('event', 'conversion', {
+      send_to: ADS_CONVERSION_WA,
+      value: 1.0,
+      currency: 'BRL',
+      transport_type: 'beacon'
+    });
     fbq('track', 'Contact', { content_name: label });
   };
   document.addEventListener('click', function (ev) {
-    var a = ev.target.closest && ev.target.closest('a[href*="wa.me"], a[href*="api.whatsapp.com"]');
+    var a = ev.target.closest && ev.target.closest('a[href*="wa.me"], a[href*="api.whatsapp.com"], a[href*="web.whatsapp.com"]');
     if (!a) return;
     window.ocTrackWhatsApp(a.getAttribute('data-wa-location') || 'link');
   }, true);

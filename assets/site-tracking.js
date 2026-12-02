@@ -96,6 +96,38 @@
     if (banner) banner.style.display = 'none';
   };
 
+  /* ---------- Origem do lead (primeiro toque da sessão) ---------- */
+  var ORIGEM_KEY = 'oc_lead_origem';
+  function detectOrigem() {
+    var q = new URLSearchParams(location.search);
+    var src = (q.get('utm_source') || '').toLowerCase();
+    var med = (q.get('utm_medium') || '').toLowerCase();
+    if (q.get('gclid') || q.get('gbraid') || q.get('wbraid') || (src === 'google' && med === 'cpc')) return 'Google';
+    if (src === 'instagram') return 'Instagram';
+    if (src === 'youtube') return 'YouTube';
+    if (src === 'facebook' || q.get('fbclid')) return 'Facebook';
+    return 'site';
+  }
+  var leadOrigem = null;
+  try { leadOrigem = sessionStorage.getItem(ORIGEM_KEY); } catch (e) {}
+  if (!leadOrigem) {
+    leadOrigem = detectOrigem();
+    try { sessionStorage.setItem(ORIGEM_KEY, leadOrigem); } catch (e) {}
+  }
+  window.ocLeadOrigem = function () { return leadOrigem; };
+  window.ocWhatsAppMessage = function () {
+    return 'Olá, vim pelo ' + leadOrigem + ' e quero uma análise do meu caso';
+  };
+  var WA_SELECTOR = 'a[href*="wa.me"], a[href*="api.whatsapp.com"], a[href*="web.whatsapp.com"]';
+  function setWhatsAppText(a) {
+    try {
+      var u = new URL(a.href);
+      u.searchParams.delete('text');
+      var base = u.toString();
+      a.href = base + (base.indexOf('?') === -1 ? '?' : '&') + 'text=' + encodeURIComponent(window.ocWhatsAppMessage());
+    } catch (e) {}
+  }
+
   /* ---------- Evento de clique no WhatsApp ---------- */
   window.ocTrackWhatsApp = function (location_label) {
     var label = location_label || 'link';
@@ -106,7 +138,8 @@
     });
     gtag('event', 'clique_whatsapp', {
       link_location: label,
-      page_path: window.location.pathname
+      page_path: window.location.pathname,
+      lead_origem: leadOrigem
     });
     gtag('event', 'conversion', {
       send_to: ADS_CONVERSION_WA,
@@ -117,8 +150,9 @@
     fbq('track', 'Contact', { content_name: label });
   };
   document.addEventListener('click', function (ev) {
-    var a = ev.target.closest && ev.target.closest('a[href*="wa.me"], a[href*="api.whatsapp.com"], a[href*="web.whatsapp.com"]');
+    var a = ev.target.closest && ev.target.closest(WA_SELECTOR);
     if (!a) return;
+    setWhatsAppText(a);
     window.ocTrackWhatsApp(a.getAttribute('data-wa-location') || 'link');
   }, true);
 

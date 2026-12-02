@@ -1475,7 +1475,8 @@ function handleSubmit(e) {
   const email = document.getElementById('email').value;
   const telefone = document.getElementById('telefone').value;
   const mensagem = document.getElementById('mensagem').value;
-  const text = `Olá! Sou ${nome}.%0AE-mail: ${email}%0ATelefone: ${telefone}%0A%0A${mensagem}`;
+  const intro = window.ocWhatsAppMessage ? encodeURIComponent(window.ocWhatsAppMessage() + '.') + '%0A' : 'Olá! ';
+  const text = `${intro}Sou ${nome}.%0AE-mail: ${email}%0ATelefone: ${telefone}%0A%0A${mensagem}`;
   if (window.ocTrackWhatsApp) window.ocTrackWhatsApp('formulario');
   window.open(`https://wa.me/5541992247828?text=${text}`, '_blank');
 }
